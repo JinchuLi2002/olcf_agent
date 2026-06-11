@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "olcf-agent"
+version = "0.1.0"
+description = "Persistent single-agent runtime for OLCF-style scientific job workflows."
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = [
+  "langgraph",
+  "langchain-core",
+  "langchain-openai",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest",
+]
+
+[project.scripts]
+olcf-agent = "olcf_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["olcf_agent*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
